@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SimpananController;
 use App\Http\Controllers\PinjamanController;
 use App\Http\Controllers\AngsuranController;
+use App\Http\Controllers\LaporanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -41,6 +42,8 @@ Route::middleware(['auth', 'role:admin,pengurus,bendahara'])->group(function () 
     Route::resource('pinjaman', PinjamanController::class)->parameters([
         'pinjaman' => 'pinjaman'
     ]);
+
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
 });
 
 // Khusus Admin

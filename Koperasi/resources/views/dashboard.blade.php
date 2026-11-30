@@ -75,7 +75,7 @@
             
             {{-- Hanya Admin & Pengurus --}}
             @if(in_array(auth()->user()->role, ['admin', 'pengurus']))
-                <div class="col-md-4">
+                <div class="col-md-6 col-xl-3">
                     <a href="{{ route('anggota.index') }}" class="text-decoration-none">
                         <div class="card border-0 shadow-sm rounded-4 h-100 card-hover">
                             <div class="card-body p-4">
@@ -92,7 +92,7 @@
 
             {{-- Hanya Admin & Bendahara --}}
             @if(in_array(auth()->user()->role, ['admin', 'bendahara']))
-                <div class="col-md-4">
+                <div class="col-md-6 col-xl-3">
                     <a href="{{ route('simpanan.index') }}" class="text-decoration-none">
                         <div class="card border-0 shadow-sm rounded-4 h-100 card-hover">
                             <div class="card-body p-4">
@@ -109,7 +109,7 @@
 
             {{-- Admin, Pengurus, & Bendahara --}}
             @if(in_array(auth()->user()->role, ['admin', 'pengurus', 'bendahara']))
-                <div class="col-md-4">
+                <div class="col-md-6 col-xl-3">
                     <a href="{{ route('pinjaman.index') }}" class="text-decoration-none">
                         <div class="card border-0 shadow-sm rounded-4 h-100 card-hover">
                             <div class="card-body p-4">
@@ -118,6 +118,20 @@
                                     <h6 class="fw-bold text-dark mb-0">Kelola Pinjaman</h6>
                                 </div>
                                 <p class="text-muted small mb-0">Pengajuan, persetujuan tenor, dan kalkulasi bunga.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <a href="{{ route('laporan.index') }}" class="text-decoration-none">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 card-hover">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="bi bi-file-earmark-bar-graph fs-2 text-info me-3"></i>
+                                    <h6 class="fw-bold text-dark mb-0">Laporan Koperasi</h6>
+                                </div>
+                                <p class="text-muted small mb-0">Rekap simpanan, pinjaman, angsuran, dan sisa piutang.</p>
                             </div>
                         </div>
                     </a>
