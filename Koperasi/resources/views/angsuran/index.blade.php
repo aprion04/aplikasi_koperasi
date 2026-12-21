@@ -9,9 +9,17 @@
             <h3 class="fw-bold text-dark mb-1"><i class="bi bi-receipt me-2 text-primary"></i>Data Angsuran</h3>
             <p class="text-muted mb-0">Kelola riwayat pembayaran cicilan pinjaman anggota.</p>
         </div>
-        <a href="{{ route('angsuran.create') }}" class="btn btn-primary fw-semibold shadow-sm">
-            <i class="bi bi-plus-lg me-1"></i> Catat Pembayaran
-        </a>
+        <div class="d-flex gap-2">
+            <a href="{{ route('whatsapp.index') }}" class="btn btn-success fw-semibold shadow-sm">
+                <i class="bi bi-whatsapp me-1"></i> Reminder WhatsApp
+                @if(($jumlahMenunggak ?? 0) > 0)
+                    <span class="badge bg-white text-success ms-1">{{ $jumlahMenunggak }}</span>
+                @endif
+            </a>
+            <a href="{{ route('angsuran.create') }}" class="btn btn-primary fw-semibold shadow-sm">
+                <i class="bi bi-plus-lg me-1"></i> Catat Pembayaran
+            </a>
+        </div>
     </div>
 
     @if(session('success'))
@@ -67,6 +75,14 @@
                                     @endif
                                 </td>
                                 <td class="text-center">
+                                    @if($item->status !== 'lunas' && (float) $item->jumlah_bayar < (float) $item->jumlah_tagihan && $item->jatuh_tempo && $item->jatuh_tempo->lte(today()))
+                                        <form action="{{ route('whatsapp.reminder', $item) }}" method="POST" class="d-inline" onsubmit="return confirm('Kirim pengingat WhatsApp otomatis ke anggota ini?')">
+                                            @csrf
+                                            <button type="submit" class="btn btn-sm btn-outline-success me-1" title="Kirim pengingat WhatsApp otomatis">
+                                                <i class="bi bi-whatsapp"></i>
+                                            </button>
+                                        </form>
+                                    @endif
                                     <a href="{{ route('angsuran.edit', $item->id) }}" class="btn btn-sm btn-outline-warning me-1">
                                         <i class="bi bi-pencil-square"></i>
                                     </a>

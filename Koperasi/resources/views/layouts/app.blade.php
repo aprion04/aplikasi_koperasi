@@ -306,6 +306,10 @@
                     <a class="sidebar-link {{ $linkActive('angsuran.*') }}" href="{{ route('angsuran.index') }}">
                         <i class="bi bi-receipt"></i> Data Angsuran
                     </a>
+
+                    <a class="sidebar-link {{ $linkActive('whatsapp.*') }}" href="{{ route('whatsapp.index') }}">
+                        <i class="bi bi-whatsapp"></i> Reminder WhatsApp
+                    </a>
                 @endif
 
                 @if(in_array($role, ['admin', 'pengurus', 'bendahara']))

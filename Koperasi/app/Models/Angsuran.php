@@ -21,6 +21,15 @@ class Angsuran extends Model
         'status',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'jatuh_tempo' => 'date',
+            'tanggal_bayar' => 'date',
+            'wa_reminder_sent_at' => 'datetime',
+        ];
+    }
+
     public function pinjaman()
     {
         return $this->belongsTo(Pinjaman::class, 'pinjaman_id');

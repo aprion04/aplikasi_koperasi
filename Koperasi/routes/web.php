@@ -7,6 +7,7 @@ use App\Http\Controllers\SimpananController;
 use App\Http\Controllers\PinjamanController;
 use App\Http\Controllers\AngsuranController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\WhatsAppController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -34,6 +35,11 @@ Route::middleware(['auth', 'role:admin,pengurus'])->group(function () {
 Route::middleware(['auth', 'role:admin,bendahara'])->group(function () {
     Route::resource('simpanan', SimpananController::class);
     Route::resource('angsuran', AngsuranController::class);
+
+    // Pengingat WhatsApp untuk cicilan yang menunggak
+    Route::get('/whatsapp/reminder', [WhatsAppController::class, 'index'])->name('whatsapp.index');
+    Route::post('/whatsapp/reminder/{angsuran}', [WhatsAppController::class, 'reminder'])->name('whatsapp.reminder');
+    Route::get('/whatsapp/reminder/{angsuran}/chat', [WhatsAppController::class, 'chat'])->name('whatsapp.chat');
 });
 
 

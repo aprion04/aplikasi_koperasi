@@ -23,7 +23,12 @@ class AngsuranController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('angsuran.index', compact('angsurans', 'keyword'));
+        $jumlahMenunggak = Angsuran::where('status', '!=', 'lunas')
+            ->whereColumn('jumlah_bayar', '<', 'jumlah_tagihan')
+            ->whereDate('jatuh_tempo', '<=', now()->toDateString())
+            ->count();
+
+        return view('angsuran.index', compact('angsurans', 'keyword', 'jumlahMenunggak'));
     }
 
     public function create()

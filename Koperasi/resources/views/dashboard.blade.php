@@ -3,6 +3,12 @@
 @section('title', 'Dashboard - KoperasiKu')
 
 @section('content')
+@php
+    $jumlahMenunggak = \App\Models\Angsuran::where('status', '!=', 'lunas')
+        ->whereColumn('jumlah_bayar', '<', 'jumlah_tagihan')
+        ->whereDate('jatuh_tempo', '<=', now()->toDateString())
+        ->count();
+@endphp
 <div class="container py-4">
     <!-- Header / Banner Selamat Datang -->
     <div class="card border-0 bg-primary text-white shadow-sm rounded-4 mb-4">
@@ -101,6 +107,28 @@
                                     <h6 class="fw-bold text-dark mb-0">Kelola Simpanan</h6>
                                 </div>
                                 <p class="text-muted small mb-0">Catat transaksi simpanan pokok, wajib, dan sukarela.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            @endif
+
+            {{-- Hanya Admin & Bendahara: Pengingat WhatsApp --}}
+            @if(in_array(auth()->user()->role, ['admin', 'bendahara']))
+                <div class="col-md-6 col-xl-3">
+                    <a href="{{ route('whatsapp.index') }}" class="text-decoration-none">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 card-hover">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="bi bi-whatsapp fs-2 text-success me-3"></i>
+                                    <h6 class="fw-bold text-dark mb-0">Reminder WhatsApp</h6>
+                                </div>
+                                <p class="text-muted small mb-0">
+                                    Ingatkan anggota yang cicilannya menunggak.
+                                    @if($jumlahMenunggak > 0)
+                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle ms-1">{{ $jumlahMenunggak }} tunggakan</span>
+                                    @endif
+                                </p>
                             </div>
                         </div>
                     </a>
