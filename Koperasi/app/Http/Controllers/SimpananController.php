@@ -7,6 +7,8 @@ use App\Models\Anggota;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
+
+#test
 class SimpananController extends Controller
 {
     public function index(Request $request)
